@@ -1,0 +1,787 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Madan Bashyal | Professional Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+    :root {
+        --bg: #050509;
+        --bg-alt: #0b0b10;
+        --card: #111119;
+        --accent: #00aaff;
+        --accent-soft: rgba(0,170,255,0.18);
+        --text: #f5f5f5;
+        --muted: #a0a0b0;
+        --border: #1f1f2a;
+        --radius: 14px;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+        background: radial-gradient(circle at top, #10101a 0, #050509 55%, #000 100%);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    /* NAVBAR */
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        backdrop-filter: blur(18px);
+        background: linear-gradient(to bottom, rgba(5,5,9,0.92), rgba(5,5,9,0.75));
+        border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .nav-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .logo {
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        font-size: 13px;
+        text-transform: uppercase;
+    }
+
+    .logo span {
+        color: var(--accent);
+    }
+
+    nav {
+        display: flex;
+        gap: 22px;
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+    nav a {
+        position: relative;
+        padding-bottom: 4px;
+    }
+
+    nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 2px;
+        background: var(--accent);
+        border-radius: 999px;
+        transition: width 0.2s ease-out;
+    }
+
+    nav a:hover::after {
+        width: 100%;
+    }
+
+    /* LAYOUT */
+    .page {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+    }
+
+    section {
+        margin-bottom: 80px;
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+
+    section.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .section-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--muted);
+        margin-bottom: 6px;
+    }
+
+    .section-title {
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 24px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .section-title::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 60px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent), transparent);
+        box-shadow: 0 0 12px var(--accent-soft);
+    }
+
+    .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .card {
+        background: radial-gradient(circle at top left, #181824 0, #0b0b10 55%);
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        padding: 22px 20px 20px;
+        box-shadow: 0 18px 40px rgba(0,0,0,0.7);
+    }
+
+    .card h3 {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+
+    .card p, .card li {
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+    .list {
+        list-style: none;
+        display: grid;
+        gap: 4px;
+    }
+
+    .list li::before {
+        content: "• ";
+        color: var(--accent);
+    }
+
+    /* HERO */
+    .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+        gap: 32px;
+        align-items: center;
+        margin-bottom: 80px;
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+
+    .hero.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .hero-text h1 {
+        font-size: 36px;
+        line-height: 1.2;
+        margin-bottom: 10px;
+    }
+
+    .hero-text h1 span {
+        color: var(--accent);
+    }
+
+    .hero-subtitle {
+        font-size: 15px;
+        color: var(--muted);
+        margin-bottom: 18px;
+        max-width: 520px;
+    }
+
+    .hero-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 22px;
+    }
+
+    .tag {
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(10,10,18,0.9);
+        border: 1px solid rgba(120,120,160,0.5);
+        color: var(--muted);
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .btn-primary {
+        padding: 10px 20px;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 500;
+        background: linear-gradient(120deg, var(--accent), #66e0ff);
+        color: #020308;
+        box-shadow: 0 14px 35px rgba(0,170,255,0.45);
+    }
+
+    .btn-outline {
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(120,120,160,0.7);
+        background: transparent;
+        color: var(--text);
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+    .hero-meta {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 8px;
+    }
+
+    /* HEADSHOT FRAME */
+    .hero-photo-wrap {
+        display: flex;
+        justify-content: center;
+    }
+
+    .photo-frame {
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        padding: 4px;
+        background: radial-gradient(circle at top, var(--accent), transparent 60%);
+        box-shadow: 0 0 30px var(--accent-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .photo-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid rgba(255,255,255,0.08);
+        background: #000;
+    }
+
+    .photo-inner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 2%;
+    }
+
+    /* SERVICES */
+    .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+    }
+
+    .pill {
+        font-size: 11px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(10,10,18,0.9);
+        border: 1px solid rgba(120,120,160,0.5);
+        color: var(--muted);
+    }
+
+    /* TESTIMONIALS SLIDER */
+    .slider {
+        position: relative;
+        overflow: hidden;
+        height: 170px;
+    }
+
+    .slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0.6s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .slide.active {
+        opacity: 1;
+    }
+
+    .slide-quote {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 8px;
+    }
+
+    .slide-author {
+        font-size: 13px;
+        color: var(--text);
+        font-weight: 500;
+    }
+
+    .slider-dots {
+        display: flex;
+        gap: 6px;
+        margin-top: 10px;
+    }
+
+    .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #333344;
+        cursor: pointer;
+    }
+
+    .dot.active {
+        background: var(--accent);
+        box-shadow: 0 0 8px var(--accent-soft);
+    }
+
+    /* CONTACT */
+    .contact-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.8fr);
+        gap: 24px;
+    }
+
+    .contact-details p {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 6px;
+    }
+
+    .contact-details strong {
+        color: var(--text);
+    }
+
+    .contact-form {
+        display: grid;
+        gap: 10px;
+        font-size: 13px;
+    }
+
+    .field-group {
+        display: grid;
+        gap: 4px;
+    }
+
+    .field-group label {
+        font-size: 12px;
+        color: var(--muted);
+    }
+
+    .field-group input,
+    .field-group textarea {
+        background: rgba(5,5,10,0.95);
+        border-radius: 10px;
+        border: 1px solid #26263a;
+        padding: 8px 10px;
+        color: var(--text);
+        font-size: 13px;
+        outline: none;
+    }
+
+    .field-group textarea {
+        min-height: 90px;
+        resize: vertical;
+    }
+
+    .field-group input:focus,
+    .field-group textarea:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent-soft);
+    }
+
+    .contact-note {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 4px;
+    }
+
+    footer {
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(15,15,25,0.9);
+        font-size: 11px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+        .hero {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .hero-photo-wrap {
+            order: -1;
+            margin-bottom: 10px;
+        }
+        .grid-2 {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .contact-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    @media (max-width: 640px) {
+        .nav-inner {
+            padding-inline: 14px;
+        }
+        .page {
+            padding-inline: 14px;
+        }
+        .hero-text h1 {
+            font-size: 30px;
+        }
+        nav {
+            gap: 14px;
+            font-size: 12px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav-inner">
+        <div class="logo">MADAN <span>BASHYAL</span></div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<div class="page">
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <div class="section-label">Professional Portfolio</div>
+            <h1>IT Systems Administrator &<br><span>Real Estate–Focused Professional</span></h1>
+            <p class="hero-subtitle">
+                I deliver reliable IT support, real estate marketing assistance, and business operations support
+                for organisations across Sydney, with a strong focus on clear communication and customer experience.
+            </p>
+
+            <div class="hero-tags">
+                <span class="tag">IT Systems & Support</span>
+                <span class="tag">Real Estate Marketing</span>
+                <span class="tag">Business & Admin Support</span>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#contact"><button class="btn-primary">Work with Me</button></a>
+                <a href="Personal Portfolio/Madan_Bashyal_Resume.pdf" download><button class="btn-outline">Download Resume</button></a>
+            </div>
+
+            <div class="hero-meta">
+                Based in Merrylands, NSW · Open to IT support, real estate support, and business operations roles.
+            </div>
+        </div>
+
+        <div class="hero-photo-wrap">
+            <div class="photo-frame">
+                <div class="photo-inner">
+                    <img src="Personal Portfolio/profile.jpg.jpg" alt="Portrait of Madan Bashyal">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="section-label">About</div>
+        <h2 class="section-title">About Me</h2>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>Professional Summary</h3>
+                <p>
+                    I am a driven IT professional with hands-on experience supporting end-users across hardware,
+                    software, servers, applications, and networks. I have worked with technologies such as Windows
+                    Server, Azure, Office 365, Active Directory, and ticketing systems, while also building strong
+                    customer service and communication skills.
+                </p>
+                <p>
+                    My goal is to advance within the IT sector as an IT Support Specialist while continuing to
+                    develop my capabilities in real estate marketing and business operations. I am committed to
+                    delivering top-tier, customer-focused support in every environment I work in.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Technical Skills</h3>
+                <ul class="list">
+                    <li>Hardware & network setup, configuration, and maintenance</li>
+                    <li>Windows 10/11, Windows Server 2019, macOS</li>
+                    <li>Office 365, Azure, OneDrive, Teams, Outlook</li>
+                    <li>Active Directory, Azure AD, SharePoint, Intune, AWS</li>
+                    <li>DHCP, DNS, TCP/IP, routers, switches</li>
+                    <li>Ticketing: OS Ticket, Zendesk, Freshdesk</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="section-label">Services</div>
+        <h2 class="section-title">How I Can Help</h2>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>IT Systems & Support</h3>
+                <p>
+                    Practical, hands-on support for users and systems, focused on reliability, clarity, and
+                    minimal disruption to business operations.
+                </p>
+                <ul class="list">
+                    <li>End-user support and troubleshooting</li>
+                    <li>System setup, configuration, and optimisation</li>
+                    <li>Active Directory and Azure AD user management</li>
+                    <li>Backup, basic server tasks, and connectivity issues</li>
+                </ul>
+                <div class="pill-row">
+                    <span class="pill">Helpdesk Support</span>
+                    <span class="pill">User Onboarding</span>
+                    <span class="pill">System Maintenance</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Real Estate & Business Support</h3>
+                <p>
+                    Support for real estate and small business operations through organised, customer-focused
+                    communication and documentation.
+                </p>
+                <ul class="list">
+                    <li>Property feature wording and basic marketing content</li>
+                    <li>Customer service and front-line communication</li>
+                    <li>Administrative coordination and workflow support</li>
+                    <li>Documentation, forms, and process clarity</li>
+                </ul>
+                <div class="pill-row">
+                    <span class="pill">Real Estate Support</span>
+                    <span class="pill">Customer Service</span>
+                    <span class="pill">Admin & Operations</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+        <div class="section-label">Portfolio</div>
+        <h2 class="section-title">Selected Experience & Focus</h2>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>IT Training & Practical Work</h3>
+                <p>
+                    Hands-on IT training at TechSkills Institute and practical work experience supporting systems,
+                    networks, and users.
+                </p>
+                <ul class="list">
+                    <li>Configured and customised computer systems and applications</li>
+                    <li>Diagnosed and resolved hardware and network issues</li>
+                    <li>Worked with Active Directory and Azure AD integration</li>
+                    <li>Used ticketing systems to manage and resolve incidents</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Customer-Facing Roles</h3>
+                <p>
+                    Strong background in customer service and operations through roles at A2B Car Rentals, Gen2
+                    Cleaning, Challenger Services Group, and Luna Park Sydney.
+                </p>
+                <ul class="list">
+                    <li>Customer service and front-desk support</li>
+                    <li>Explaining services, policies, and processes clearly</li>
+                    <li>Managing schedules, workflows, and quality standards</li>
+                    <li>Maintaining safe, clean, and professional environments</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+        <div class="section-label">Feedback</div>
+        <h2 class="section-title">Testimonials</h2>
+
+        <div class="card">
+            <div class="slider" id="testimonial-slider">
+                <div class="slide active">
+                    <p class="slide-quote">
+                        “Reliable, fast and professional. Madan handles IT issues with confidence and clarity.”
+                    </p>
+                    <p class="slide-author">NSW IT Solutions</p>
+                </div>
+                <div class="slide">
+                    <p class="slide-quote">
+                        “Great communication and strong attention to detail. Highly recommended.”
+                    </p>
+                    <p class="slide-author">A2B Car Rentals</p>
+                </div>
+                <div class="slide">
+                    <p class="slide-quote">
+                        “Organised, adaptable, and always focused on maintaining high standards in every task.”
+                    </p>
+                    <p class="slide-author">Colleagues & Supervisors</p>
+                </div>
+            </div>
+            <div class="slider-dots" id="testimonial-dots">
+                <div class="dot active" data-index="0"></div>
+                <div class="dot" data-index="1"></div>
+                <div class="dot" data-index="2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="section-label">Contact</div>
+        <h2 class="section-title">Let’s Work Together</h2>
+
+        <div class="contact-grid">
+            <div class="card">
+                <h3>Contact Details</h3>
+                <div class="contact-details">
+                    <p><strong>Location:</strong> Merrylands, NSW 2160, Australia</p>
+                    <p><strong>Phone:</strong> 0433 762 806</p>
+                    <p><strong>Email:</strong> <a href="mailto:basyalmadan582@gmail.com">basyalmadan582@gmail.com</a></p>
+                </div>
+                <p class="contact-note">
+                    I am available for IT support roles, real estate support roles, and business operations positions
+                    across Sydney and surrounding areas.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Send a Message</h3>
+                <form id="contact-form" class="contact-form">
+                    <div class="field-group">
+                        <label for="name">Full Name</label>
+                        <input id="name" type="text" placeholder="Your name">
+                    </div>
+                    <div class="field-group">
+                        <label for="email">Email Address</label>
+                        <input id="email" type="email" placeholder="you@example.com">
+                    </div>
+                    <div class="field-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="How can I help?"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                    <div class="contact-note">
+                        This form opens your email client with your message ready to send.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <span>© <span id="year"></span> Madan Bashyal</span>
+        <span>IT Systems · Real Estate Support · Business Operations</span>
+    </footer>
+
+</div>
+
+<script>
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Fade-in on scroll
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add("visible");
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll("section").forEach(sec => observer.observe(sec));
+
+    // Testimonials slider
+    const slides = document.querySelectorAll(".slide");
+    const dots = document.querySelectorAll(".dot");
+    let current = 0;
+
+    function showSlide(index) {
+        slides.forEach((s, i) => s.classList.toggle("active", i === index));
+        dots.forEach((d, i) => d.classList.toggle("active", i === index));
+        current = index;
+    }
+
+    dots.forEach(dot => {
+        dot.addEventListener("click", () => {
+            const idx = parseInt(dot.getAttribute("data-index"), 10);
+            showSlide(idx);
+        });
+    });
+
+    setInterval(() => {
+        const next = (current + 1) % slides.length;
+        showSlide(next);
+    }, 6000);
+
+    const contactForm = document.getElementById("contact-form");
+    if (contactForm) {
+        contactForm.addEventListener("submit", event => {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const message = document.getElementById("message").value.trim();
+
+            if (!name || !email || !message) {
+                alert("Please enter your name, email, and message before sending.");
+                return;
+            }
+
+            const recipient = "basyalmadan582@gmail.com";
+            const subject = encodeURIComponent(`Website message from ${name}`);
+            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+            window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+        });
+    }
+</script>
+
+</body>
+</html>
