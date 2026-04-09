@@ -142,9 +142,9 @@
         box-shadow: 0 0 12px var(--accent-soft);
     }
 
-    .grid-2 {
+    .grid-3 {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 24px;
     }
 
@@ -154,6 +154,7 @@
         border: 1px solid var(--border);
         padding: 22px 20px 20px;
         box-shadow: 0 18px 40px rgba(0,0,0,0.7);
+        text-align: left;
     }
 
     .card h3 {
@@ -450,6 +451,9 @@
         .grid-2 {
             grid-template-columns: minmax(0, 1fr);
         }
+        .grid-3 {
+            grid-template-columns: minmax(0, 1fr);
+        }
         .contact-grid {
             grid-template-columns: minmax(0, 1fr);
         }
@@ -529,7 +533,7 @@
         <div class="section-label">About</div>
         <h2 class="section-title">About Me</h2>
 
-        <div class="grid-2">
+        <div class="grid-3">
             <div class="card">
                 <h3>Professional Summary</h3>
                 <p>
@@ -554,6 +558,18 @@
                     <li>Active Directory, Azure AD, SharePoint, Intune, AWS</li>
                     <li>DHCP, DNS, TCP/IP, routers, switches</li>
                     <li>Ticketing: OS Ticket, Zendesk, Freshdesk</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Soft Skills</h3>
+                <ul class="list">
+                    <li>First point of contact and front-line communication</li>
+                    <li>Phone etiquette and professional response handling</li>
+                    <li>Data entry accuracy and information management</li>
+                    <li>Multitasking with strong time management</li>
+                    <li>Communication & interpersonal skills</li>
+                    <li>Problem-solving & analytical thinking</li>
                 </ul>
             </div>
         </div>
